@@ -1,7 +1,27 @@
 {
- "name":"chessmaxxing","version":"1.2.0","private":true,"type":"module",
- "description":"Offline chess lessons, a practice coach, and game review for macOS and the web. English and Turkish.",
- "scripts":{"build":"node build.mjs","test":"npm run build && node --test tests/*.test.mjs","test:ui":"npm run build && node tests/browser.mjs","mac":"bash macos/build.sh"},
- "dependencies":{"chess.js":"1.4.0","stockfish.js":"10.0.2"},
- "devDependencies":{"esbuild":"0.25.12","playwright-core":"1.66.1"}
+  "name": "chessmaxxing",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline chess lessons, a practice coach, and game review for macOS and the web. English and Turkish.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:ui": "npm run build && node tests/browser.mjs",
+    "mac": "bash macos/build.sh"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "stockfish.js": "10.0.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.66.1"
+  },
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/furkanava/chessmaxxing.git"
+  },
+  "homepage": "https://github.com/furkanava/chessmaxxing"
 }
