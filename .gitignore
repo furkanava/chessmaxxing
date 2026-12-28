@@ -1,0 +1,12 @@
+node_modules/
+dist/
+web/app.js
+web/vendor/
+.DS_Store
+*.app/
+*.log
+*.dmg
+.env*
+progress.json
+playwright-report/
+test-results/

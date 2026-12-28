@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Chessmaxxing</title>
+  <link rel="icon" href="assets/knight.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/stockfish-worker.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <button class="mobile" data-do="menu" aria-label="Ders menüsü"></button>
+  <div class="brand"><img alt="" src="assets/knight.svg">Chessmaxxing</div>
+  <nav aria-label="Çalışma modu"></nav>
+  <div id="tools"></div>
+</header>
+<div class="workspace">
+  <button id="shade" data-do="menu" aria-label="Menüyü kapat"></button>
+  <aside id="syllabus" aria-label="Ders programı"></aside>
+  <main>
+    <section id="arena" aria-label="Satranç tahtası">
+      <div id="topPlayer" class="player"></div>
+      <div id="board" role="grid" aria-label="Satranç tahtası">
+        <div id="squares"></div>
+        <div id="men"></div>
+        <svg id="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg>
+        <div id="promotion" hidden></div>
+      </div>
+      <div id="bottomPlayer" class="player"></div>
+      <div id="transport"></div>
+    </section>
+    <section id="panel" aria-label="Ders ve oyun kontrolleri"></section>
+  </main>
+</div>
+<div class="toast" role="status" id="toast"></div>
+<dialog aria-labelledby="dialog-title" id="dialog"></dialog>
+</body></html>
