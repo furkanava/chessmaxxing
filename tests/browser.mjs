@@ -1,3 +1,4 @@
+import { DEFAULT_POSITION } from "chess.js"
 import assert from "node:assert/strict"
 import { chromium } from "playwright-core"
 import { existsSync } from "node:fs"
@@ -48,6 +49,44 @@ for(const width of [1440,1140,990,820,390,350]) {
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
  assert.ok(overflow<=0,'Overflow at '+width)
 }
+// Upgrade a saved local game just before Fool's Mate. Verify the same mistake
+// in coaching, in an interactive drill and in the persistent game archive.
+await page.setViewportSize({width:1440,height:900})
+await page.evaluate(base => {
+  const match={base,opponent:"local",human:"w",moves:["f3","e5"]}
+  localStorage.setItem("chessmaxxing-v1",JSON.stringify({language:"en",sound:false,match}))
+},DEFAULT_POSITION)
+await page.reload()
+await click("nav-play")
+const play = async lan => {
+  await page.click('#s-'+lan.slice(0,2))
+  await page.click('#s-'+lan.slice(2,4))
+}
+await play('g2g4')
+await page.locator('.coachCard.danger').waitFor({timeout:15000})
+assert.match(await body(),/Qh4#/)
+const mistake=(await progress()).mistakes.find(e=>e.wrong==='g2g4')
+assert.ok(mistake && !mistake.solvedAt)
+await click('language')
+assert.match(await body(),/Vh4#/)
+await click('language')
+await click('stage-1')
+assert.match(await body(),/Opponent’s reply/)
+await click('nav-review')
+assert.match(await body(),/What would you play/)
+await play(mistake.answer)
+assert.match(await body(),/Correct move/)
+await page.reload()
+assert.ok((await progress()).mistakes.find(e=>e.wrong==='g2g4').solvedAt)
+await click('nav-archive')
+await page.locator('.errorChip').filter({hasText:'g4'}).first().click()
+assert.match(await page.locator('.issueCard').innerText(),/Qh4#/)
+await click('language')
+assert.match(await page.locator('.issueCard').innerText(),/mat tehlikesi/i)
+await click('language')
+await click('why')
+assert.match(await body(),/Qh4#/)
+assert.doesNotMatch(await body(),/[ğşüöıİçĞŞÜÖÇ]|undefined/)
 assert.deepEqual(errors,[])
 console.log("30 lessons, internationalization, reload, review, history, engine and layout passed")
 } finally {await browser.close()}
